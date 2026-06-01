@@ -7,14 +7,11 @@
     <link rel="icon" type="image/png" href="https://res.cloudinary.com/dwpnsfghy/image/upload/v1780328346/tp5dqcw7ipxttwjxrqh4.png">
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-    <script src="/_sdk/element_sdk.js"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&amp;family=Dancing+Script:wght@700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-    <script src="/_sdk/telemetry_sdk.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body class="h-full">
     <div id="app" class="h-full w-full bg-animated overflow-auto relative">
@@ -680,76 +677,78 @@
         document.body.querySelector("#app").style.fontSize = size + "px";
       }
 
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          applyConfig(config);
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () =>
-                config.background_color || defaultConfig.background_color,
-              set: (v) => {
-                config.background_color = v;
-                window.elementSdk.setConfig({ background_color: v });
-              },
-            },
-            {
-              get: () => config.surface_color || defaultConfig.surface_color,
-              set: (v) => {
-                config.surface_color = v;
-                window.elementSdk.setConfig({ surface_color: v });
-              },
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (v) => {
-                config.text_color = v;
-                window.elementSdk.setConfig({ text_color: v });
-              },
-            },
-            {
-              get: () => config.primary_action || defaultConfig.primary_action,
-              set: (v) => {
-                config.primary_action = v;
-                window.elementSdk.setConfig({ primary_action: v });
-              },
-            },
-            {
-              get: () =>
-                config.secondary_action || defaultConfig.secondary_action,
-              set: (v) => {
-                config.secondary_action = v;
-                window.elementSdk.setConfig({ secondary_action: v });
-              },
-            },
-          ],
-          borderables: [],
-          fontEditable: {
-            get: () => config.font_family || defaultConfig.font_family,
-            set: (v) => {
-              config.font_family = v;
-              window.elementSdk.setConfig({ font_family: v });
-            },
+      if (typeof window.elementSdk !== 'undefined') {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            applyConfig(config);
           },
-          fontSizeable: {
-            get: () => config.font_size || defaultConfig.font_size,
-            set: (v) => {
-              config.font_size = v;
-              window.elementSdk.setConfig({ font_size: v });
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () =>
+                  config.background_color || defaultConfig.background_color,
+                set: (v) => {
+                  config.background_color = v;
+                  window.elementSdk.setConfig({ background_color: v });
+                },
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (v) => {
+                  config.surface_color = v;
+                  window.elementSdk.setConfig({ surface_color: v });
+                },
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (v) => {
+                  config.text_color = v;
+                  window.elementSdk.setConfig({ text_color: v });
+                },
+              },
+              {
+                get: () => config.primary_action || defaultConfig.primary_action,
+                set: (v) => {
+                  config.primary_action = v;
+                  window.elementSdk.setConfig({ primary_action: v });
+                },
+              },
+              {
+                get: () =>
+                  config.secondary_action || defaultConfig.secondary_action,
+                set: (v) => {
+                  config.secondary_action = v;
+                  window.elementSdk.setConfig({ secondary_action: v });
+                },
+              },
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (v) => {
+                config.font_family = v;
+                window.elementSdk.setConfig({ font_family: v });
+              },
             },
-          },
-        }),
-        mapToEditPanelValues: (config) =>
-          new Map([
-            ["school_name", config.school_name || defaultConfig.school_name],
-            ["year_text", config.year_text || defaultConfig.year_text],
-          ]),
-      });
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (v) => {
+                config.font_size = v;
+                window.elementSdk.setConfig({ font_size: v });
+              },
+            },
+          }),
+          mapToEditPanelValues: (config) =>
+            new Map([
+              ["school_name", config.school_name || defaultConfig.school_name],
+              ["year_text", config.year_text || defaultConfig.year_text],
+            ]),
+        });
+      }
 
       lucide.createIcons();
-    </script>
+    </link>
     <script>
       (function () {
         function c() {

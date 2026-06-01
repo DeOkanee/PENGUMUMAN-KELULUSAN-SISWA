@@ -1,0 +1,11 @@
+# Vercel ignore file
+# Leave empty to deploy everything or add patterns to exclude
+
+# Do NOT ignore CSS files
+!styles.css
+
+# Do NOT ignore HTML files
+!index.html
+
+# Do NOT ignore JSON files
+!vercel.json
